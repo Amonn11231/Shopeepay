@@ -1,0 +1,3 @@
+-keep class com.spy.ghost.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
